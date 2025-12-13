@@ -10,6 +10,7 @@ import {
     SheetTitle,
 } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
+import ThemeToggler from "./ThemeToggler";
 
 interface VendorNavbarProps {
     onAddEvent?: (event: any) => void;
@@ -19,12 +20,6 @@ export const VendorNavbar = ({ onAddEvent }: VendorNavbarProps = {}) => {
     const [searchQuery, setSearchQuery] = useState("");
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const navigate = useNavigate();
-
-    const { theme, setTheme, resolvedTheme } = useTheme();
-
-    const toggleTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark");
-    };
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
@@ -75,18 +70,7 @@ export const VendorNavbar = ({ onAddEvent }: VendorNavbarProps = {}) => {
 
                         {/* Right: Actions - Desktop */}
                         <div className="hidden lg:flex items-center gap-2">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                onClick={toggleTheme}
-                                className="rounded-full"
-                            >
-                                {theme === "light" ? (
-                                    <Moon className="h-5 w-5" />
-                                ) : (
-                                    <Sun className="h-5 w-5" />
-                                )}
-                            </Button>
+                            <ThemeToggler />
                             <Button
                                 variant="ghost"
                                 size="icon"
@@ -146,21 +130,7 @@ export const VendorNavbar = ({ onAddEvent }: VendorNavbarProps = {}) => {
 
                         {/* Mobile Actions */}
                         <div className="grid grid-cols-3 gap-4">
-                            <Button
-                                variant="outline"
-                                onClick={() => {
-                                    toggleTheme();
-                                    setMobileMenuOpen(false);
-                                }}
-                                className="rounded-xl flex flex-col h-20 gap-2"
-                            >
-                                {theme === "light" ? (
-                                    <Moon className="h-5 w-5" />
-                                ) : (
-                                    <Sun className="h-5 w-5" />
-                                )}
-                                <span className="text-xs">Theme</span>
-                            </Button>
+                           <ThemeToggler />
                             <Button
                                 variant="outline"
                                 onClick={() => {
